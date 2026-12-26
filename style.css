@@ -515,37 +515,6 @@ a:hover { text-decoration-color: var(--green); }
     border-color: var(--green);
 }
 
-/* What I do: a label on the left, details on the right */
-.rows { border-top: 1px solid var(--line); }
-
-.row {
-    display: grid;
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-    gap: 8px 48px;
-    padding-block: 28px;
-    border-bottom: 1px solid var(--line);
-}
-
-.row h3 { font-size: 1.3125rem; }
-
-.row p { max-width: 42em; color: var(--muted); }
-
-.row p + p { margin-top: 10px; }
-
-.closing {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px 48px;
-}
-
-.closing h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
-
-.closing p { max-width: 34em; margin-top: 12px; color: var(--muted); }
-
-.closing .actions { margin-top: 0; }
-
 /* Bio page: centred cards with logos, as in the first version */
 .bio-head {
     padding-block: 48px 80px;
@@ -892,8 +861,6 @@ button.pill:hover { color: var(--text); border-color: var(--green); }
     .projects-three { gap: 48px; }
 
     .project-lead { gap: 20px; margin-bottom: 48px; }
-
-    .row { grid-template-columns: minmax(0, 1fr); }
 
     .contact { gap: 40px; padding-bottom: 64px; }
 
