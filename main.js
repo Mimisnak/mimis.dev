@@ -1,0 +1,218 @@
+// Γλώσσα: τα ελληνικά είναι γραμμένα στο HTML, τα αγγλικά στο data-en του ίδιου στοιχείου.
+// Για alt, aria-label και content υπάρχουν τα data-en-alt, data-en-aria-label, data-en-content.
+const LANG_KEY = 'portfolio-lang';
+const TRANSLATED_ATTRIBUTES = ['alt', 'aria-label', 'content'];
+
+function readSavedLanguage() {
+    try {
+        return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'el';
+    } catch {
+        return 'el';
+    }
+}
+
+let language = readSavedLanguage();
+const texts = [...document.querySelectorAll('[data-en]')].map((element) => ({
+    element,
+    el: element.textContent,
+    en: element.dataset.en,
+}));
+const attributes = TRANSLATED_ATTRIBUTES.flatMap((name) =>
+    [...document.querySelectorAll(`[data-en-${name}]`)].map((element) => ({
+        element,
+        name,
+        el: element.getAttribute(name),
+        en: element.getAttribute(`data-en-${name}`),
+    }))
+);
+
+function applyLanguage() {
+    document.documentElement.lang = language;
+    texts.forEach((item) => { item.element.textContent = item[language]; });
+    attributes.forEach((item) => item.element.setAttribute(item.name, item[language]));
+}
+
+if (language === 'en') applyLanguage();
+
+document.querySelector('.lang-toggle').addEventListener('click', () => {
+    language = language === 'el' ? 'en' : 'el';
+    try {
+        localStorage.setItem(LANG_KEY, language);
+    } catch {
+        // Χωρίς αποθήκευση η επιλογή ισχύει μόνο για αυτή τη σελίδα.
+    }
+    applyLanguage();
+});
+
+// Αριθμοί που ενημερώνονται μόνοι τους. Ό,τι γράφει το HTML μένει αν κάτι δεν φορτώσει.
+const today = new Date();
+
+document.querySelectorAll('[data-year]').forEach((element) => {
+    element.textContent = today.getFullYear();
+});
+
+document.querySelectorAll('[data-years-since]').forEach((element) => {
+    const start = new Date(element.dataset.yearsSince);
+    const anniversary = new Date(today.getFullYear(), start.getMonth(), start.getDate());
+    element.textContent = today.getFullYear() - start.getFullYear() - (today < anniversary ? 1 : 0);
+});
+
+// Τα έργα μετριούνται από το projects.html, οπότε αρκεί να προστεθεί εκεί ένα <article>.
+function updateProjectCounts(page) {
+    const areas = [...page.querySelectorAll('.project[data-area]')].map((project) => project.dataset.area.split(' '));
+    if (!areas.length) return;
+    document.querySelectorAll('[data-count]').forEach((element) => {
+        const area = element.dataset.count;
+        element.textContent = area === 'all' ? areas.length : areas.filter((list) => list.includes(area)).length;
+    });
+}
+
+if (document.querySelector('.project[data-area]')) {
+    updateProjectCounts(document);
+} else if (document.querySelector('[data-count]')) {
+    fetch('projects.html')
+        .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.status))))
+        .then((html) => updateProjectCounts(new DOMParser().parseFromString(html, 'text/html')))
+        .catch((error) => console.warn('Project count not updated', error));
+}
+
+// Μενού στο κινητό
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('.site-nav');
+
+function setMenu(open) {
+    siteNav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+}
+
+menuToggle.addEventListener('click', () => setMenu(!siteNav.classList.contains('open')));
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && siteNav.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+    }
+});
+
+// Φίλτρα στη σελίδα έργων
+const filterButtons = [...document.querySelectorAll('.filters button')];
+const filteredProjects = [...document.querySelectorAll('.project[data-area]')];
+
+function showArea(area) {
+    filterButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === area));
+    });
+    filteredProjects.forEach((project) => {
+        project.hidden = area !== 'all' && !project.dataset.area.split(' ').includes(area);
+    });
+}
+
+filterButtons.forEach((button) => {
+    button.addEventListener('click', () => showArea(button.dataset.filter));
+});
+
+const requestedArea = location.hash.slice(1);
+if (filterButtons.some((button) => button.dataset.filter === requestedArea)) showArea(requestedArea);
+
+// Παράθυρα με λεπτομέρειες: κλείνουν με το κουμπί, με Escape ή με κλικ έξω από αυτά
+document.querySelectorAll('[data-dialog]').forEach((button) => {
+    const dialog = document.getElementById(button.dataset.dialog);
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', (event) => {
+        const box = dialog.getBoundingClientRect();
+        const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+        if (event.target === dialog && outside) dialog.close();
+    });
+});
+
+// Φόρμα επικοινωνίας (EmailJS)
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    const SERVICE = 'service_2lvctc2';
+    const TEMPLATE_TO_ME = 'template_kyy1gmf';
+    const TEMPLATE_CONFIRMATION = 'template_fwpuj02';
+    const MY_EMAIL = 'dimitriosnakos.g@gmail.com';
+
+    const messages = {
+        name: { el: 'Γράψτε το όνομά σας.', en: 'Enter your name.' },
+        email: { el: 'Γράψτε ένα σωστό email, π.χ. onoma@example.com.', en: 'Enter a valid email, e.g. name@example.com.' },
+        message: { el: 'Γράψτε το μήνυμά σας.', en: 'Enter your message.' },
+        terms: { el: 'Χρειάζεται η αποδοχή σας για να σταλεί το μήνυμα.', en: 'Your consent is needed to send the message.' },
+        sending: { el: 'Αποστολή...', en: 'Sending...' },
+        sent: { el: 'Το μήνυμά σας στάλθηκε. Θα σας απαντήσω στο email που δώσατε.', en: 'Your message was sent. I will reply to the email you gave.' },
+        failed: {
+            el: `Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή γράψτε μου στο ${MY_EMAIL}.`,
+            en: `Your message was not sent. Try again or write to me at ${MY_EMAIL}.`,
+        },
+    };
+
+    const status = document.getElementById('formStatus');
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+
+    const checks = {
+        name: (field) => field.value.trim() !== '',
+        email: (field) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value.trim()),
+        message: (field) => field.value.trim() !== '',
+        terms: (field) => field.checked,
+    };
+
+    function checkField(name) {
+        const field = contactForm.elements[name];
+        const valid = checks[name](field);
+        const error = document.getElementById(`${name}Error`);
+        field.setAttribute('aria-invalid', String(!valid));
+        error.textContent = valid ? '' : messages[name][language];
+        error.hidden = valid;
+        return valid;
+    }
+
+    function showStatus(key) {
+        status.textContent = messages[key][language];
+        status.classList.toggle('failed', key === 'failed');
+        status.hidden = false;
+    }
+
+    Object.keys(checks).forEach((name) => {
+        contactForm.elements[name].addEventListener('input', (event) => {
+            if (event.target.getAttribute('aria-invalid') === 'true') checkField(name);
+        });
+    });
+
+    contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        status.hidden = true;
+
+        const invalid = Object.keys(checks).filter((name) => !checkField(name));
+        if (invalid.length) {
+            contactForm.elements[invalid[0]].focus();
+            return;
+        }
+
+        const name = contactForm.elements.name.value.trim();
+        const email = contactForm.elements.email.value.trim();
+        const message = contactForm.elements.message.value.trim();
+        const buttonText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = messages.sending[language];
+
+        try {
+            emailjs.init('985ZOcFh4joiTwC7r');
+            await emailjs.send(SERVICE, TEMPLATE_TO_ME, {
+                to_email: MY_EMAIL, email, name, message, from_name: name, from_email: email,
+            });
+            contactForm.reset();
+            showStatus('sent');
+            // Η επιβεβαίωση προς τον αποστολέα είναι έξτρα: αν αποτύχει, το μήνυμα έχει ήδη φτάσει.
+            emailjs.send(SERVICE, TEMPLATE_CONFIRMATION, {
+                to_email: email, to_name: name, name, message, original_message: message,
+                from_name: 'Δημήτρης Νάκος', from_email: MY_EMAIL,
+            }).catch((error) => console.warn('Confirmation email failed', error));
+        } catch (error) {
+            console.error('Contact form failed', error);
+            showStatus('failed');
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = buttonText;
+        }
+    });
+}

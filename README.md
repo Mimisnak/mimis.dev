@@ -1,43 +1,49 @@
- Dimitrios Nakos - Personal Portfolio
+# mimis.dev
 
-A modern, responsive portfolio website showcasing my skills as a Web Developer and Computer Science Student.
+Το προσωπικό site του Δημήτριου Νάκου: έργα, βιογραφικό και επικοινωνία, σε ελληνικά και αγγλικά.
 
- Features
+Διεύθυνση: https://mimis.dev
 
-- **Responsive Design** - Works perfectly on all devices
-- **Multilingual Support** - Greek & English
-- **Contact Form** - Functional EmailJS integration
-- **Modern UI/UX** - Clean, professional design
-- **Interactive Elements** - Smooth animations and transitions
-- **SEO Optimized** - Meta tags and semantic HTML
+## Αρχεία
 
- Technologies Used
+| Αρχείο | Τι είναι |
+|---|---|
+| `index.html` | Αρχική |
+| `projects.html` | Όλα τα έργα, με φίλτρα |
+| `about.html` | Σπουδές και εμπειρία |
+| `contact.html` | Στοιχεία και φόρμα (EmailJS) |
+| `style.css` | Όλο το στιλ |
+| `main.js` | Γλώσσα, μενού, φίλτρα, παράθυρα, φόρμα |
+| `images/projects/` | Μία εικόνα ανά έργο, 1200×750 |
 
-- **HTML5** - Semantic markup
-- **CSS3** - Modern styling with Flexbox/Grid
-- **JavaScript** - Interactive functionality
-- **EmailJS** - Contact form functionality
-- **Font Awesome** - Icons
-- **Google Fonts** - Typography (Poppins)
+Στατικές σελίδες, χωρίς build. Δημοσιεύονται από το GitHub Pages.
 
- Sections
+## Γλώσσες
 
-1. **Home** - Hero section with introduction
-2. **About** - Education and experience timeline
-3. **Projects** - Portfolio showcase
-4. **Contact** - Contact form and social links
+Τα ελληνικά γράφονται κανονικά στο HTML και τα αγγλικά στο `data-en` του ίδιου στοιχείου:
 
- Live portfolio 
+```html
+<h2 data-en="Projects">Έργα</h2>
+```
 
-Visit: https://mimis.dev/
+Για το κείμενο μιας εικόνας υπάρχει το `data-en-alt`.
 
- Contact
+## Νέο έργο
 
-- **Email:** dimitriosnakos.g@gmail.com
-- **LinkedIn:** [Dimitrios Nakos](https://www.linkedin.com/in/dimitrios-nakos-a669022a9/)
-- **GitHub:** [Mimisnak](https://github.com/Mimisnak)
+1. Βάλε την εικόνα στο `images/projects/`.
+2. Αντέγραψε ένα `<article class="project">` στο `projects.html` και άλλαξε κείμενα και links.
+3. Στο `data-area` γράψε `web`, `mobile`, `desktop` ή `iot`.
 
- License
+Οι αριθμοί στα φίλτρα και στην αρχική μετριούνται μόνοι τους από το `projects.html`.
+
+## Αριθμοί που αλλάζουν μόνοι τους
+
+- **Χρονολογία** στο υποσέλιδο (`data-year`): η τρέχουσα.
+- **Έργα** (`data-count`): όσα `<article>` υπάρχουν στο `projects.html`.
+- **Έτη εμπειρίας** (`data-years-since` στο `index.html`): ένα παραπάνω κάθε 1η Δεκεμβρίου. Για άλλον αριθμό άλλαξε την ημερομηνία.
+
+## Επικοινωνία
+
+dimitriosnakos.g@gmail.com, [LinkedIn](https://www.linkedin.com/in/dimitrios-nakos-a669022a9/), [GitHub](https://github.com/Mimisnak)
 
 © 2026 Dimitrios Nakos. All rights reserved.
-

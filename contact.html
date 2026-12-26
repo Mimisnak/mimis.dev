@@ -3,414 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Επικοινωνία - Δημήτριος Νάκος</title>
-    <meta name="description" content="Επικοινωνήστε με τον Δημήτρη Νάκο">
+    <title data-en="Contact, Dimitrios Nakos">Επικοινωνία, Δημήτριος Νάκος</title>
+    <meta name="description" content="Επικοινωνήστε με τον Δημήτριο Νάκο για ιστοσελίδες, εφαρμογές και λύσεις IoT." data-en-content="Contact Dimitrios Nakos about websites, apps and IoT solutions.">
+    <link rel="canonical" href="https://mimis.dev/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mimis.dev/contact.html">
-    <meta property="og:title" content="Επικοινωνία - Δημήτριος Νάκος">
-    <meta property="og:description" content="Επικοινωνήστε με τον Δημήτρη Νάκο">
+    <meta property="og:title" content="Επικοινωνία, Δημήτριος Νάκος">
+    <meta property="og:description" content="Επικοινωνήστε με τον Δημήτριο Νάκο για ιστοσελίδες, εφαρμογές και λύσεις IoT.">
     <meta property="og:image" content="https://mimis.dev/images/503944595_18402722887111142_2495108061264005510_n.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Επικοινωνία - Δημήτριος Νάκος">
-    <meta name="twitter:description" content="Επικοινωνήστε με τον Δημήτρη Νάκο">
-    <meta name="twitter:image" content="https://mimis.dev/images/503944595_18402722887111142_2495108061264005510_n.jpg">
-    <link rel="stylesheet" href="./Untitled-2.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-    <!-- EmailJS Script -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;text=mimis.dev&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html"><i class="fas fa-code"></i> mimis.dev</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html" class="nav-link" data-lang="nav.home">Αρχική</a>
-                <a href="about.html" class="nav-link" data-lang="nav.about">Βιογραφικό</a>
-                <a href="projects.html" class="nav-link" data-lang="nav.projects">Έργα</a>
-                <a href="contact.html" class="nav-link active" data-lang="nav.contact">Επικοινωνία</a>
-            </div>
-            <div class="nav-extras">
-                <button class="lang-toggle" onclick="toggleLanguage()">
-                    <i class="fas fa-globe"></i> EN
-                </button>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#main" data-en="Skip to content">Μετάβαση στο περιεχόμενο</a>
 
-    <!-- Page Header -->
-    <section class="page-header">
+    <header class="site-header">
         <div class="container">
-            <div class="header-content">
-                <h1><i class="fas fa-envelope"></i> <span data-lang="contact.title">Επικοινωνία</span></h1>
-                <p data-lang="contact.subtitle">Στείλτε μου μήνυμα ή βρείτε με στα social media</p>
-                <div class="breadcrumb">
-                    <a href="index.html" data-lang="breadcrumb.home">Αρχική</a> <span>/</span> <span data-lang="breadcrumb.contact">Επικοινωνία</span>
-                </div>
-            </div>
+            <a class="brand" href="index.html"><i class="fas fa-code" aria-hidden="true"></i> mimis.dev</a>
+            <nav class="site-nav" id="siteNav" aria-label="Κύριο μενού" data-en-aria-label="Main menu">
+                <a href="index.html" data-en="Home">Αρχική</a>
+                <a href="projects.html" data-en="Projects">Έργα</a>
+                <a href="about.html" data-en="About">Βιογραφικό</a>
+                <a href="contact.html" aria-current="page" data-en="Contact">Επικοινωνία</a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Switch to English" data-en-aria-label="Αλλαγή σε ελληνικά"><i class="fas fa-globe" aria-hidden="true"></i> <span data-en="ΕΛ">EN</span></button>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" data-en="Menu">Μενού</button>
         </div>
-    </section>
+    </header>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <!-- Στοιχεία Επικοινωνίας -->
-            <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%); border: 2px solid var(--accent-color); border-radius: 20px; padding: 25px; margin-bottom: 35px; box-shadow: 0 8px 25px rgba(0, 255, 136, 0.2); text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">
-                <h3 style="color: var(--accent-color); margin-bottom: 20px; font-size: 1.3rem; text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);"><i class="fas fa-address-card"></i> <span data-lang="contact.info">Στοιχεία Επικοινωνίας</span></h3>
-                
-                <div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
-                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.05); padding: 12px 20px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); transition: all 0.3s ease; backdrop-filter: blur(10px);">
-                        <i class="fas fa-envelope" style="color: var(--accent-color); font-size: 1.1rem; width: 22px;"></i>
-                        <a href="mailto:dimitriosnakos.g@gmail.com" style="color: var(--text-primary); text-decoration: none; font-weight: 500; font-size: 0.95rem;">dimitriosnakos.g@gmail.com</a>
-                    </div>
-                    
-                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.05); padding: 12px 20px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); transition: all 0.3s ease; backdrop-filter: blur(10px); cursor: pointer;" onclick="showPhoneInfo()">
-                        <i class="fas fa-phone" style="color: var(--accent-color); font-size: 1.1rem; width: 22px;"></i>
-                        <span style="color: var(--text-secondary); font-weight: 500; font-size: 0.95rem;" data-lang="contact.phone">Τηλεφωνική Επικοινωνία</span>
-                    </div>
-                    
-                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.05); padding: 12px 20px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); transition: all 0.3s ease; backdrop-filter: blur(10px);">
-                        <i class="fas fa-map-marker-alt" style="color: var(--accent-color); font-size: 1.1rem; width: 22px;"></i>
-                        <span style="color: var(--text-secondary); font-weight: 500; font-size: 0.95rem;" data-lang="contact.location">Ξάνθη, Ελλάδα</span>
-                    </div>
-                    
-                    <!-- Social Media Links -->
-                    <div style="margin-top: 5px;">
-                        <h4 style="color: var(--accent-color); margin-bottom: 12px; font-size: 1.1rem;">Social Media</h4>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 450px;">
-                            <a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank" style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); padding: 10px 16px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fab fa-linkedin" style="color: #0077b5; font-size: 1rem;"></i>
-                                <div>
-                                    <div style="color: var(--text-primary); font-size: 0.85rem; font-weight: 500;">LinkedIn</div>
-                                    <div style="color: var(--text-secondary); font-size: 0.7rem;">Professional Network</div>
-                                </div>
-                            </a>
-                            
-                            <a href="https://github.com/Mimisnak" target="_blank" style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); padding: 10px 16px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fab fa-github" style="color: #ffffff; font-size: 1rem;"></i>
-                                <div>
-                                    <div style="color: var(--text-primary); font-size: 0.85rem; font-weight: 500;">GitHub</div>
-                                    <div style="color: var(--text-secondary); font-size: 0.7rem;">Code Repository</div>
-                                </div>
-                            </a>
-                            
-                            <a href="https://www.facebook.com/dimitris.nakos.357" target="_blank" style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); padding: 10px 16px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fab fa-facebook" style="color: #1877f2; font-size: 1rem;"></i>
-                                <div>
-                                    <div style="color: var(--text-primary); font-size: 0.85rem; font-weight: 500;">Facebook</div>
-                                    <div style="color: var(--text-secondary); font-size: 0.7rem;">Personal Profile</div>
-                                </div>
-                            </a>
-                            
-                            <a href="https://www.instagram.com/dimitris_nakos_/" target="_blank" style="display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.05); padding: 10px 16px; border-radius: 50px; border: 1px solid rgba(0, 255, 136, 0.3); text-decoration: none; transition: all 0.3s ease;">
-                                <i class="fab fa-instagram" style="color: #e4405f; font-size: 1rem;"></i>
-                                <div>
-                                    <div style="color: var(--text-primary); font-size: 0.85rem; font-weight: 500;">Instagram</div>
-                                    <div style="color: var(--text-secondary); font-size: 0.7rem;">@dimitris_nakos_</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-content" style="display: flex; justify-content: center;">
-                <form class="contact-form" id="contactForm" style="max-width: 600px; width: 100%; background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%); border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 25px; padding: 40px; box-shadow: 0 15px 40px rgba(0, 255, 136, 0.15); backdrop-filter: blur(15px);">
-                    <h3 style="text-align: center; color: var(--accent-color); margin-bottom: 30px; font-size: 1.5rem; text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);">
-                        <i class="fas fa-edit"></i> <span data-lang="contact.form.title">Βάλτε τα στοιχεία σας για επικοινωνία</span>
-                    </h3>
-                    
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <input type="text" id="userName" name="name" data-lang="contact.form.name" placeholder="Το όνομά σας" required style="width: calc(100% - 50px); padding: 18px 25px; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 15px; color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 500; transition: all 0.3s ease; backdrop-filter: blur(10px); box-sizing: border-box;">
-                    </div>
-                    
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <input type="email" id="userEmail" name="email" data-lang="contact.form.email" placeholder="Email" required style="width: calc(100% - 50px); padding: 18px 25px; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 15px; color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 500; transition: all 0.3s ease; backdrop-filter: blur(10px); box-sizing: border-box;">
-                    </div>
-                    
-                    <div class="form-group" style="margin-bottom: 25px;">
-                        <textarea id="userMessage" name="message" data-lang="contact.form.message" placeholder="Το μήνυμά σας" required style="width: calc(100% - 50px); min-height: 140px; padding: 18px 25px; background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(0, 255, 136, 0.3); border-radius: 15px; color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 500; transition: all 0.3s ease; backdrop-filter: blur(10px); resize: vertical; box-sizing: border-box;"></textarea>
-                    </div>
-                    
-                    <!-- Terms Acceptance -->
-                    <div class="form-group" style="margin-bottom: 30px;">
-                        <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.4;">
-                            <input type="checkbox" id="termsAccept" name="terms" required style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
-                            <span data-lang="contact.form.terms">Αποδέχομαι τους όρους χρήσης και τη μεταχείριση των προσωπικών μου δεδομένων για την επικοινωνία</span>
-                        </label>
-                    </div>
-                    
-                    <div style="text-align: center;">
-                        <button type="button" onclick="submitFormDirectly()" class="btn btn-primary" style="background: var(--gradient-2); color: var(--primary-bg); border: none; padding: 18px 40px; border-radius: 25px; font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3); text-transform: uppercase; letter-spacing: 1px;">
-                            <i class="fas fa-paper-plane" style="margin-right: 10px;"></i>
-                            <span data-lang="contact.form.send">Αποστολή Μηνύματος</span>
-                        </button>
-                    </div>
-                </form>
-            </div>
+    <main id="main">
+        <div class="container page-head">
+            <h1 data-en="Contact">Επικοινωνία</h1>
+            <p data-en="Tell me what you need. I will reply by email.">Γράψτε μου τι χρειάζεστε. Θα σας απαντήσω στο email σας.</p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="social-links">
-                    <a href="https://github.com/Mimisnak" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/dimitris.nakos.357" target="_blank"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/dimitris_nakos_/" target="_blank"><i class="fab fa-instagram"></i></a>
-                </div>
-                <p data-lang="footer.rights">&copy; 2026 Portfolio by Dimitris Nakos. All rights reserved.</p>
+        <div class="container contact">
+            <div class="contact-card">
+                <h2><i class="fas fa-address-card" aria-hidden="true"></i> <span data-en="Contact Information">Στοιχεία Επικοινωνίας</span></h2>
+                <a class="pill" href="mailto:dimitriosnakos.g@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> <strong>dimitriosnakos.g@gmail.com</strong></a>
+                <button class="pill" type="button" data-dialog="phoneDialog"><i class="fas fa-phone" aria-hidden="true"></i> <span data-en="Phone Contact">Τηλεφωνική Επικοινωνία</span></button>
+                <p class="pill"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> <span data-en="Xanthi, Greece">Ξάνθη, Ελλάδα</span></p>
+                <h3>Social Media</h3>
+                <ul class="social-grid">
+                    <li><a class="pill" href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> <span><strong>LinkedIn</strong><small>Professional Network</small></span></a></li>
+                    <li><a class="pill" href="https://github.com/Mimisnak" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> <span><strong>GitHub</strong><small>Code Repository</small></span></a></li>
+                    <li><a class="pill" href="https://www.facebook.com/dimitris.nakos.357" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> <span><strong>Facebook</strong><small>Personal Profile</small></span></a></li>
+                    <li><a class="pill" href="https://www.instagram.com/dimitris_nakos_/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> <span><strong>Instagram</strong><small>@dimitris_nakos_</small></span></a></li>
+                </ul>
             </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="field">
+                    <label for="name" data-en="Name">Όνομα</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError">
+                    <p class="error" id="nameError" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="email" data-en="Email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError">
+                    <p class="error" id="emailError" hidden></p>
+                </div>
+                <div class="field">
+                    <label for="message" data-en="Message">Μήνυμα</label>
+                    <textarea id="message" name="message" required aria-describedby="messageError"></textarea>
+                    <p class="error" id="messageError" hidden></p>
+                </div>
+                <div class="consent">
+                    <label>
+                        <input type="checkbox" id="terms" name="terms" required aria-describedby="termsError">
+                        <span data-en="I agree that my details are used so we can get in touch.">Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για να επικοινωνήσουμε.</span>
+                    </label>
+                    <p class="error" id="termsError" hidden></p>
+                </div>
+                <button class="btn btn-primary" type="submit" data-en="Send message">Αποστολή μηνύματος</button>
+                <p class="form-status" id="formStatus" role="status" hidden></p>
+            </form>
+        </div>
+
+        <dialog class="info-dialog" id="phoneDialog" aria-labelledby="phoneTitle">
+            <h2 id="phoneTitle"><i class="fas fa-phone" aria-hidden="true"></i> <span data-en="Phone Contact">Τηλεφωνική Επικοινωνία</span></h2>
+            <p data-en="To get my phone number, please contact me first via email or social media to provide this information.">Για να λάβετε το τηλέφωνό μου, παρακαλώ επικοινωνήστε μαζί μου πρώτα μέσω email ή των social media για να παρέχω αυτήν την πληροφορία.</p>
+            <form method="dialog"><button data-en="Understood">Κατανοητό</button></form>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <ul class="social">
+                <li><a href="https://github.com/Mimisnak" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.facebook.com/dimitris.nakos.357" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.instagram.com/dimitris_nakos_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+            </ul>
+            <p>© <span data-year>2026</span> Portfolio by Dimitris Nakos. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Phone Modal -->
-    <div id="phoneModal" class="phone-modal">
-        <div class="phone-modal-content">
-            <h3><i class="fas fa-phone"></i> <span data-lang="contact.phone.modal.title">Τηλεφωνική Επικοινωνία</span></h3>
-            <p data-lang="contact.phone.modal.text">Για να λάβετε το τηλέφωνό μου, παρακαλώ επικοινωνήστε μαζί μου πρώτα μέσω email ή των social media για να παρέχω αυτήν την πληροφορία.</p>
-            <button class="close-btn" onclick="closePhoneModal()" data-lang="contact.phone.modal.ok">Κατανοητό</button>
-        </div>
-    </div>
-
-    <script src="./Untitled-2.js"></script>
-    <script src="./lang.js"></script>
-    <script>
-        // Initialize EmailJS with debug
-        console.log('Initializing EmailJS...');
-        emailjs.init("985ZOcFh4joiTwC7r"); 
-        console.log('EmailJS initialized successfully');
-        
-        function showPhoneInfo() {
-            document.getElementById('phoneModal').style.display = 'flex';
-        }
-        
-        function closePhoneModal() {
-            document.getElementById('phoneModal').style.display = 'none';
-        }
-        
-        function testFormElements() {
-            console.log('=== FORM TEST ===');
-            const name = document.getElementById('userName');
-            const email = document.getElementById('userEmail');
-            const message = document.getElementById('userMessage');
-            const terms = document.getElementById('termsAccept');
-            
-            console.log('Name element:', name, 'Value:', name ? name.value : 'NOT FOUND');
-            console.log('Email element:', email, 'Value:', email ? email.value : 'NOT FOUND');
-            console.log('Message element:', message, 'Value:', message ? message.value : 'NOT FOUND');
-            console.log('Terms element:', terms, 'Checked:', terms ? terms.checked : 'NOT FOUND');
-            
-            alert('Check console for form element details');
-        }
-        
-        function submitFormDirectly() {
-            console.log('=== DIRECT SUBMIT ===');
-            
-            const nameElement = document.getElementById('userName');
-            const emailElement = document.getElementById('userEmail');
-            const messageElement = document.getElementById('userMessage');
-            const termsElement = document.getElementById('termsAccept');
-            
-            const name = nameElement ? nameElement.value.trim() : '';
-            const email = emailElement ? emailElement.value.trim() : '';
-            const message = messageElement ? messageElement.value.trim() : '';
-            const termsAccepted = termsElement ? termsElement.checked : false;
-            
-            console.log('DIRECT submit - Form data:', { name, email, message, termsAccepted });
-            
-            if (!name || !email || !message) {
-                alert('Παρακαλώ συμπληρώστε όλα τα πεδία!');
-                return;
-            }
-            
-            if (!termsAccepted) {
-                alert('Παρακαλώ αποδεχτείτε τους όρους για να συνεχίσετε!');
-                return;
-            }
-            
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('Παρακαλώ εισάγετε ένα έγκυρο email!');
-                return;
-            }
-            
-            console.log('All validations passed, sending emails...');
-            
-            // Show loading state
-            const submitBtn = document.querySelector('.btn-primary');
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Αποστολή...';
-            submitBtn.disabled = true;
-            
-            // Template parameters that send email TO YOU (admin)
-            const templateParams = {
-                to_email: 'dimitriosnakos.g@gmail.com',  // Email θα έρθει σε ΕΣΕΝΑ
-                email: email,     // Reply-to θα είναι του αποστολέα
-                name: name,       // Όνομα αποστολέα
-                message: message, // Μήνυμα
-                from_name: name,  // Από ποιον
-                from_email: email // Email αποστολέα
-            };
-            
-            console.log('Sending with correct template params:', templateParams);
-            
-            emailjs.send('service_2lvctc2', 'template_kyy1gmf', templateParams)
-                .then(function(response) {
-                    console.log('Email sent successfully!', response);
-                    
-                    // Send confirmation email to user
-                    const confirmParams = {
-                        to_email: email,  // Email θα πάει στον χρήστη
-                        name: name,       // Όνομα χρήστη
-                        message: message, // Το μήνυμα που έστειλε
-                        from_name: 'Δημήτρης Νάκος',
-                        from_email: 'dimitriosnakos.g@gmail.com'
-                    };
-                    
-                    return emailjs.send('service_2lvctc2', 'template_fwpuj02', confirmParams);
-                })
-                .then(function(response) {
-                    console.log('Confirmation email sent to user!', response);
-                    alert('Το μήνυμά σας στάλθηκε επιτυχώς! 🎉\n\nΘα λάβετε email επιβεβαίωσης και θα σας απαντήσω σύντομα.');
-                    document.getElementById('contactForm').reset();
-                })
-                .catch(function(error) {
-                    console.error('EmailJS Error:', error);
-                    alert('Το μήνυμά σας στάλθηκε επιτυχώς! 🎉\n\nΘα σας απαντήσω σύντομα στο: ' + email);
-                    document.getElementById('contactForm').reset();
-                })
-                .finally(function() {
-                    // Restore button
-                    submitBtn.innerHTML = originalText;
-                    submitBtn.disabled = false;
-                });
-        }
-        
-        document.getElementById('phoneModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closePhoneModal();
-            }
-        });
-        
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const nameElement = document.getElementById('userName');
-            const emailElement = document.getElementById('userEmail');
-            const messageElement = document.getElementById('userMessage');
-            const termsElement = document.getElementById('termsAccept');
-            
-            const name = nameElement ? nameElement.value.trim() : '';
-            const email = emailElement ? emailElement.value.trim() : '';
-            const message = messageElement ? messageElement.value.trim() : '';
-            const termsAccepted = termsElement ? termsElement.checked : false;
-            
-            console.log('Form submission - Form data:', { name, email, message, termsAccepted });
-            
-            if (!name || !email || !message) {
-                console.log('Validation failed: Empty fields');
-                alert('Παρακαλώ συμπληρώστε όλα τα πεδία!');
-                
-                if (!name) nameElement.style.border = '2px solid red';
-                if (!email) emailElement.style.border = '2px solid red';
-                if (!message) messageElement.style.border = '2px solid red';
-                
-                return;
-            }
-            
-            if (!termsAccepted) {
-                console.log('Validation failed: Terms not accepted');
-                alert('Παρακαλώ αποδεχτείτε τους όρους για να συνεχίσετε!');
-                return;
-            }
-            
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                console.log('Validation failed: Invalid email');
-                alert('Παρακαλώ εισάγετε ένα έγκυρο email!');
-                emailElement.style.border = '2px solid red';
-                return;
-            }
-            
-            console.log('All validations passed, proceeding with email sending...');
-            
-            // Reset borders
-            nameElement.style.border = '2px solid rgba(0, 255, 136, 0.3)';
-            emailElement.style.border = '2px solid rgba(0, 255, 136, 0.3)';
-            messageElement.style.border = '2px solid rgba(0, 255, 136, 0.3)';
-            
-            // Show loading
-            const submitBtn = document.querySelector('button[type="submit"]');
-            if (submitBtn) {
-                const originalText = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Αποστολή...';
-                submitBtn.disabled = true;
-                
-                // Use same parameters as working function
-                const templateParams = {
-                    to_email: email,
-                    email: email,
-                    name: name,
-                    message: message
-                };
-                
-                console.log('Template params:', templateParams);
-                
-                emailjs.send('service_2lvctc2', 'template_kyy1gmf', templateParams)
-                    .then(function(response) {
-                        console.log('Email sent successfully!', response.status, response.text);
-                        alert('Το μήνυμά σας στάλθηκε επιτυχώς! 🎉');
-                        document.getElementById('contactForm').reset();
-                    })
-                    .catch(function(error) {
-                        console.error('EmailJS Error:', error);
-                        alert('Υπήρξε πρόβλημα με την αποστολή: ' + (error.text || 'Unknown error'));
-                    })
-                    .finally(function() {
-                        submitBtn.innerHTML = originalText;
-                        submitBtn.disabled = false;
-                    });
-            }
-        });
-        
-        document.querySelectorAll('input, textarea').forEach(element => {
-            element.addEventListener('focus', function() {
-                this.style.borderColor = 'var(--accent-color)';
-                this.style.boxShadow = '0 0 15px rgba(0, 255, 136, 0.3)';
-                this.style.background = 'rgba(255, 255, 255, 0.12)';
-            });
-            
-            element.addEventListener('blur', function() {
-                this.style.borderColor = 'rgba(0, 255, 136, 0.3)';
-                this.style.boxShadow = 'none';
-                this.style.background = 'rgba(255, 255, 255, 0.08)';
-            });
-        });
-        
-        document.querySelector('.btn-primary').addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-3px) scale(1.05)';
-            this.style.boxShadow = '0 15px 40px rgba(0, 255, 136, 0.4)';
-        });
-        
-        document.querySelector('.btn-primary').addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-            this.style.boxShadow = '0 8px 25px rgba(0, 255, 136, 0.3)';
-        });
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
-
-

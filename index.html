@@ -3,140 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Δημήτριος Νάκος - Web Developer & Πτυχιούχος Πληροφορικής</title>
-    <meta name="description" content="Portfolio του Δημήτριου Νάκου - Web Developer & Πτυχιούχος Πληροφορικής">
+    <title data-en="Dimitrios Nakos, Web Developer">Δημήτριος Νάκος, Web Developer</title>
+    <meta name="description" content="Ιστοσελίδες, εφαρμογές για κινητά, προγράμματα για επιχειρήσεις και κατασκευές IoT από τον Δημήτριο Νάκο στην Ξάνθη." data-en-content="Websites, mobile apps, business software and IoT builds by Dimitrios Nakos in Xanthi, Greece.">
+    <link rel="canonical" href="https://mimis.dev/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mimis.dev/">
-    <meta property="og:title" content="Δημήτριος Νάκος - Web Developer & Πτυχιούχος Πληροφορικής">
-    <meta property="og:description" content="Portfolio του Δημήτριου Νάκου - Web Developer & Πτυχιούχος Πληροφορικής">
+    <meta property="og:title" content="Δημήτριος Νάκος, Web Developer">
+    <meta property="og:description" content="Ιστοσελίδες, εφαρμογές για κινητά, προγράμματα για επιχειρήσεις και κατασκευές IoT από τον Δημήτριο Νάκο στην Ξάνθη.">
     <meta property="og:image" content="https://mimis.dev/images/503944595_18402722887111142_2495108061264005510_n.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Δημήτριος Νάκος - Web Developer & Πτυχιούχος Πληροφορικής">
-    <meta name="twitter:description" content="Portfolio του Δημήτριου Νάκου - Web Developer & Πτυχιούχος Πληροφορικής">
-    <meta name="twitter:image" content="https://mimis.dev/images/503944595_18402722887111142_2495108061264005510_n.jpg">
-    <link rel="stylesheet" href="./Untitled-2.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&amp;text=mimis.dev&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="index.html"><i class="fas fa-code"></i> mimis.dev</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html" class="nav-link active" data-lang="nav.home">Αρχική</a>
-                <a href="about.html" class="nav-link" data-lang="nav.about">Βιογραφικό</a>
-                <a href="projects.html" class="nav-link" data-lang="nav.projects">Έργα</a>
-                <a href="contact.html" class="nav-link" data-lang="nav.contact">Επικοινωνία</a>
-            </div>
-            <div class="nav-extras">
-                <button class="lang-toggle" onclick="toggleLanguage()">
-                    <i class="fas fa-globe"></i> EN
-                </button>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#main" data-en="Skip to content">Μετάβαση στο περιεχόμενο</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span data-lang="hero.badge">Διαθέσιμος για Συνεργασίες</span>
-            </div>
-            <h1>
-                <div class="terminal-window">
-                    <div class="terminal-header">
-                        <div class="terminal-buttons">
-                            <span class="btn-close"></span>
-                            <span class="btn-minimize"></span>
-                            <span class="btn-maximize"></span>
-                        </div>
-                        <span class="terminal-title">mimis@developer:~$</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-line">
-                            <span class="prompt">$</span> <span class="command">echo "<span data-lang="hero.greeting">Γεια σας, είμαι ο</span>"</span>
-                        </div>
-                        <div class="terminal-line output" data-lang="hero.greeting">
-                            Γεια σας, είμαι ο
-                        </div>
-                        <div class="terminal-line">
-                            <span class="prompt">$</span> <span class="command">whoami</span>
-                        </div>
-                        <div class="terminal-line output">
-                            <span class="highlight" data-lang="hero.name">Δημήτριος Νάκος</span>
-                        </div>
-                        <div class="terminal-line">
-                            <span class="prompt">$</span> <span class="command">cat job.txt</span>
-                        </div>
-                        <div class="terminal-line output" data-lang="hero.job">
-                            Web Developer & Πτυχιούχος Πληροφορικής
-                        </div>
-                        <div class="terminal-line">
-                            <span class="prompt">$</span> <span class="command">ls skills/</span>
-                        </div>
-                        <div class="terminal-line output" data-lang="hero.skillsList">
-                            React Native · Python · TypeScript · Flutter · Supabase
-                        </div>
-                        <div class="terminal-line">
-                            <span class="prompt">$</span> <span class="cursor">_</span>
-                        </div>
-                    </div>
-                </div>
-            </h1>
-            <h2 class="hero-subtitle">
-                <i class="fas fa-code"></i> <span data-lang="hero.role1">Web Developer</span> |
-                <i class="fas fa-network-wired"></i> <span data-lang="hero.role2">Τεχνικός Δικτύων</span> |
-                <i class="fas fa-user-tie"></i> <span data-lang="hero.role3">IT Manager</span>
-            </h2>
-            <p class="hero-description" data-lang="hero.description">Πτυχιούχος Πληροφορικής που δημιουργεί σύγχρονες ιστοσελίδες, mobile εφαρμογές, B2B συστήματα και έξυπνες λύσεις Smart Home &amp; IoT με καθαρό κώδικα και όμορφο design.</p>
-            
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number">10+</span>
-                    <span class="stat-label" data-lang="stats.projects">Learning Projects</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">5</span>
-                    <span class="stat-label" data-lang="stats.experience">Έτη Εμπειρίας</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">∞</span>
-                    <span class="stat-label" data-lang="stats.learning">Διάθεση για Μάθηση</span>
-                </div>
-            </div>
-            
-            <div class="hero-buttons">
-                <a href="projects.html" class="btn btn-primary">
-                    <i class="fas fa-code"></i> <span data-lang="hero.viewWork">Δείτε τα Projects μου</span>
-                </a>
-                <a href="about.html" class="btn btn-outline">
-                    <i class="fas fa-graduation-cap"></i> <span data-lang="hero.about">Σπουδές & Εμπειρία</span>
-                </a>
-                <a href="contact.html" class="btn btn-outline">
-                    <i class="fas fa-envelope"></i> <span data-lang="hero.contact">Στείλτε μήνυμα</span>
-                </a>
-                <a href="https://github.com/Mimisnak" class="btn btn-outline" target="_blank">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="images/Dimitrios-Nakos-CV.pdf" class="btn btn-outline" download>
-                    <i class="fas fa-file-arrow-down"></i> <span data-lang="hero.downloadCV">Κατέβασε CV</span>
-                </a>
-            </div>
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="index.html"><i class="fas fa-code" aria-hidden="true"></i> mimis.dev</a>
+            <nav class="site-nav" id="siteNav" aria-label="Κύριο μενού" data-en-aria-label="Main menu">
+                <a href="index.html" aria-current="page" data-en="Home">Αρχική</a>
+                <a href="projects.html" data-en="Projects">Έργα</a>
+                <a href="about.html" data-en="About">Βιογραφικό</a>
+                <a href="contact.html" data-en="Contact">Επικοινωνία</a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Switch to English" data-en-aria-label="Αλλαγή σε ελληνικά"><i class="fas fa-globe" aria-hidden="true"></i> <span data-en="ΕΛ">EN</span></button>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" data-en="Menu">Μενού</button>
         </div>
-        
+    </header>
+
+    <main id="main">
+        <section class="container hero">
+            <div class="hero-text">
+                <h1 data-en="Dimitrios Nakos">Δημήτριος Νάκος</h1>
+                <p class="role" data-en="Web Developer, Network Technician, IT Manager">Web Developer, Τεχνικός Δικτύων, IT Manager</p>
+                <p class="intro" data-en="I am a Computer Science graduate from Xanthi, Greece. I build websites, mobile apps, business software and smart home and IoT solutions. I am available for work.">Είμαι πτυχιούχος Πληροφορικής από την Ξάνθη. Φτιάχνω ιστοσελίδες, εφαρμογές για κινητά, προγράμματα για επιχειρήσεις και λύσεις Smart Home και IoT. Είμαι διαθέσιμος για συνεργασίες.</p>
+                <ul class="stats">
+                    <li><strong><span data-count="all">12</span>+</strong> <span data-en="Projects">Έργα</span></li>
+                    <li><strong data-years-since="2019-12-01">7</strong> <span data-en="Years Experience">Έτη Εμπειρίας</span></li>
+                    <li><strong>∞</strong> <span data-en="Passion for Learning">Διάθεση για Μάθηση</span></li>
+                </ul>
+                <div class="actions">
+                    <a class="btn btn-primary" href="projects.html" data-en="See my projects">Δείτε τα έργα</a>
+                    <a class="btn" href="images/Dimitrios-Nakos-CV.pdf" download data-en="Download my CV">Κατεβάστε το βιογραφικό</a>
+                </div>
+                <ul class="profiles">
+                    <li><a href="https://github.com/Mimisnak" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                </ul>
+            </div>
+
         <div class="hero-image">
             <div class="image-container">
-                <img src="images/503944595_18402722887111142_2495108061264005510_n.jpg" alt="Δημήτριος Νάκος - Web Developer" onerror="this.src='https://via.placeholder.com/400x400/667eea/ffffff?text=Dimitrios+Nakos'">
-                <div class="floating-icons">
+                <img src="images/503944595_18402722887111142_2495108061264005510_n.jpg" alt="Ο Δημήτριος Νάκος" data-en-alt="Dimitrios Nakos">
+                <div class="floating-icons" aria-hidden="true">
                     <div class="float-icon python"><i class="fab fa-python"></i></div>
                     <div class="float-icon java"><i class="fab fa-java"></i></div>
                     <div class="float-icon html5"><i class="fab fa-html5"></i></div>
@@ -148,27 +73,140 @@
                 </div>
             </div>
         </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="social-links">
-                    <a href="https://github.com/Mimisnak" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.facebook.com/dimitris.nakos.357" target="_blank"><i class="fab fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/dimitris_nakos_/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-en="Selected projects">Επιλεγμένα έργα</h2>
+                    <a href="projects.html"><span data-en="All projects">Όλα τα έργα</span> (<span data-count="all">12</span>)</a>
                 </div>
-                <p data-lang="footer.rights">&copy; 2026 Portfolio by Dimitris Nakos. All rights reserved.</p>
-                <div style="margin-top: 10px; opacity: 0.7;">
-                    <img src="https://visitor-badge.laobi.icu/badge?page_id=mimisnak.mimis.dev" alt="Visitors" style="vertical-align: middle;">
+                <article class="project project-lead">
+                    <img class="shot" src="images/projects/studiotools.webp" width="1200" height="750" alt="Η αρχική του StudioTools με το μενού των εργαλείων" data-en-alt="StudioTools home page with the tool menu" loading="lazy">
+                    <div>
+                        <div class="project-title">
+                            <h3>StudioTools</h3>
+                            <span class="year">2026</span>
+                        </div>
+                        <p data-en="80 tools for QR codes, barcodes, PDF, images, video and text, plus a file converter. Everything runs in the browser and no file is uploaded to a server.">80 εργαλεία για QR, barcode, PDF, εικόνες, video και κείμενο, μαζί με μετατροπέα αρχείων. Όλα τρέχουν μέσα στον browser και κανένα αρχείο δεν ανεβαίνει σε server.</p>
+                        <p class="tech">React, TypeScript, Vite</p>
+                        <div class="links">
+                        <a href="https://studiotools.mimis.dev" target="_blank" rel="noopener noreferrer" data-en="Visit site">Δείτε τη σελίδα</a>
+                        </div>
+                    </div>
+                </article>
+                <div class="projects projects-three">
+                <article class="project">
+                    <img class="shot" src="images/projects/flix.webp" width="1200" height="750" alt="Το λογότυπο του Flix" data-en-alt="The Flix logo" loading="lazy">
+                    <div>
+                        <div class="project-title">
+                            <h3>Flix</h3>
+                            <span class="year">2026</span>
+                        </div>
+                        <p data-en="Delivery management for shops and drivers. The shop enters the order, a driver picks it up and the owner follows everything live, on a phone or a computer.">Διαχείριση παραδόσεων για μαγαζιά και οδηγούς. Το μαγαζί περνά την παραγγελία, ο οδηγός την αναλαμβάνει και ο ιδιοκτήτης βλέπει τα πάντα ζωντανά, από κινητό ή υπολογιστή.</p>
+                        <p class="tech">React Native, Expo, TypeScript, Supabase</p>
+                        <div class="links">
+                        <a href="https://sverkos.net/" target="_blank" rel="noopener noreferrer" data-en="Visit site">Δείτε τη σελίδα</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img class="shot" src="images/projects/ilovexanthi.webp" width="1200" height="750" alt="Το λογότυπο του I Love Xanthi" data-en-alt="The I Love Xanthi logo" loading="lazy">
+                    <div>
+                        <div class="project-title">
+                            <h3>I Love Xanthi</h3>
+                            <span class="year">2026</span>
+                        </div>
+                        <p data-en="A travel guide to the Xanthi region: a map of sights and trails, events, local businesses and reviews, in Greek and English.">Τουριστικός οδηγός για τον νομό Ξάνθης: χάρτης με αξιοθέατα και μονοπάτια, εκδηλώσεις, τοπικές επιχειρήσεις και κριτικές, σε ελληνικά και αγγλικά.</p>
+                        <p class="tech">Flutter, Supabase, OpenStreetMap</p>
+                        <div class="links">
+                        <span data-en="In development">Σε ανάπτυξη</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project">
+                    <img class="shot" src="images/projects/greenhouse.webp" width="1200" height="750" alt="Ο πίνακας του Smart Greenhouse με τις μετρήσεις των αισθητήρων" data-en-alt="The Smart Greenhouse dashboard with sensor readings" loading="lazy">
+                    <div>
+                        <div class="project-title">
+                            <h3>Smart Greenhouse</h3>
+                            <span class="year">2025–2026</span>
+                        </div>
+                        <p data-en="My thesis project. Sensors measure temperature, pressure, light and soil moisture, the system waters the plants on its own and everything shows on a live dashboard.">Η πτυχιακή μου εργασία. Αισθητήρες μετρούν θερμοκρασία, πίεση, φως και υγρασία χώματος, το σύστημα ποτίζει μόνο του και όλα φαίνονται σε ζωντανό πίνακα.</p>
+                        <p class="tech">ESP32-S3, C++, Firebase, Chart.js</p>
+                        <div class="links">
+                        <a href="https://smartfarmingdss.mimis.dev/" target="_blank" rel="noopener noreferrer" data-en="Dashboard">Πίνακας ελέγχου</a>
+                        <a href="https://github.com/Mimisnak/Smart-Greenhouse-Dashboard" target="_blank" rel="noopener noreferrer" data-en="Code on GitHub">Κώδικας στο GitHub</a>
+                        </div>
+                    </div>
+                </article>
                 </div>
             </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-en="What I build">Τι φτιάχνω</h2>
+                </div>
+                <div class="rows">
+                <div class="row">
+                    <h3 data-en="Websites">Ιστοσελίδες</h3>
+                    <div>
+                        <p data-en="Business sites, digital menus and tools that work inside the browser, with an admin panel where one is needed.">Σελίδες για επιχειρήσεις, ψηφιακοί κατάλογοι και εργαλεία που δουλεύουν μέσα στον browser, με πίνακα διαχείρισης όπου χρειάζεται.</p>
+                        <p><a href="projects.html#web" data-en="See web projects">Δείτε τα έργα για web</a></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <h3 data-en="Mobile apps">Εφαρμογές για κινητά</h3>
+                    <div>
+                        <p data-en="Android and iOS apps from one codebase, with user accounts, notifications and a database.">Εφαρμογές για Android και iOS από κοινό κώδικα, με λογαριασμούς χρηστών, ειδοποιήσεις και βάση δεδομένων.</p>
+                        <p><a href="projects.html#mobile" data-en="See mobile projects">Δείτε τα έργα για κινητά</a></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <h3 data-en="Desktop software">Προγράμματα για υπολογιστή</h3>
+                    <div>
+                        <p data-en="Stock, costing and registries for small businesses that want something simple and in Greek.">Αποθήκη, κοστολόγηση και μητρώα για μικρές επιχειρήσεις που θέλουν κάτι απλό και στα ελληνικά.</p>
+                        <p><a href="projects.html#desktop" data-en="See desktop projects">Δείτε τα έργα για υπολογιστή</a></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <h3 data-en="IoT and smart home">IoT και Smart Home</h3>
+                    <div>
+                        <p data-en="ESP32 builds with sensors and automation that you can watch and control from your phone.">Κατασκευές με ESP32, αισθητήρες και αυτοματισμούς, που τις παρακολουθείτε και τις ελέγχετε από το κινητό.</p>
+                        <p><a href="projects.html#iot" data-en="See IoT projects">Δείτε τα έργα IoT</a></p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container closing">
+                <div>
+                    <h2 data-en="Have something to build?">Έχετε κάτι να φτιάξουμε;</h2>
+                    <p data-en="Send me a few words about what you need and I will reply by email.">Γράψτε μου δυο λόγια για αυτό που χρειάζεστε και θα σας απαντήσω στο email σας.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-primary" href="contact.html" data-en="Send a message">Στείλτε μήνυμα</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <img class="visitors" src="https://visitor-badge.laobi.icu/badge?page_id=mimisnak.mimis.dev&amp;left_color=%232a302d&amp;right_color=%2300794a" alt="Visitors" height="20">
+            <ul class="social">
+                <li><a href="https://github.com/Mimisnak" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.linkedin.com/in/dimitrios-nakos-a669022a9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.facebook.com/dimitris.nakos.357" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.instagram.com/dimitris_nakos_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+            </ul>
+            <p>© <span data-year>2026</span> Portfolio by Dimitris Nakos. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="./Untitled-2.js"></script>
-    <script src="./lang.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
