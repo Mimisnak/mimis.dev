@@ -458,6 +458,8 @@ a:hover { text-decoration-color: var(--green); }
 
 .project p { margin-top: 10px; color: var(--muted); }
 
+.project .lead { color: var(--text); font-weight: 500; }
+
 .project .tech { color: var(--sand); font-size: 0.9375rem; }
 
 .project .links {

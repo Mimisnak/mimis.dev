@@ -134,15 +134,15 @@ if (contactForm) {
     const MY_EMAIL = 'dimitriosnakos.g@gmail.com';
 
     const messages = {
-        name: { el: 'Γράψτε το όνομά σας.', en: 'Enter your name.' },
-        email: { el: 'Γράψτε ένα σωστό email, π.χ. onoma@example.com.', en: 'Enter a valid email, e.g. name@example.com.' },
-        message: { el: 'Γράψτε το μήνυμά σας.', en: 'Enter your message.' },
-        terms: { el: 'Χρειάζεται η αποδοχή σας για να σταλεί το μήνυμα.', en: 'Your consent is needed to send the message.' },
+        name: { el: 'Συμπληρώστε το όνομά σας.', en: 'Please enter your name.' },
+        email: { el: 'Συμπληρώστε μια έγκυρη διεύθυνση email, π.χ. onoma@example.com.', en: 'Please enter a valid email address, e.g. name@example.com.' },
+        message: { el: 'Συμπληρώστε το μήνυμά σας.', en: 'Please enter your message.' },
+        terms: { el: 'Για την αποστολή απαιτείται η συγκατάθεσή σας.', en: 'Your consent is required to send the message.' },
         sending: { el: 'Αποστολή...', en: 'Sending...' },
-        sent: { el: 'Το μήνυμά σας στάλθηκε. Θα σας απαντήσω στο email που δώσατε.', en: 'Your message was sent. I will reply to the email you gave.' },
+        sent: { el: 'Το μήνυμά σας στάλθηκε με επιτυχία. Θα λάβετε απάντηση στο email σας το συντομότερο δυνατό.', en: 'Your message has been sent. You will receive a reply by email as soon as possible.' },
         failed: {
-            el: `Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή γράψτε μου στο ${MY_EMAIL}.`,
-            en: `Your message was not sent. Try again or write to me at ${MY_EMAIL}.`,
+            el: `Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε μαζί μου στο ${MY_EMAIL}.`,
+            en: `Your message was not sent. Please try again or contact me at ${MY_EMAIL}.`,
         },
     };
 
