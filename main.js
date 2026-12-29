@@ -30,6 +30,7 @@ function applyLanguage() {
     document.documentElement.lang = language;
     texts.forEach((item) => { item.element.textContent = item[language]; });
     attributes.forEach((item) => item.element.setAttribute(item.name, item[language]));
+    document.dispatchEvent(new Event('site:language'));
 }
 
 if (language === 'en') applyLanguage();
@@ -113,6 +114,103 @@ filterButtons.forEach((button) => {
 const requestedArea = location.hash.slice(1);
 if (filterButtons.some((button) => button.dataset.filter === requestedArea)) showArea(requestedArea);
 
+// Τιμές: γράφονται μόνο στα data-price του services.html
+const money = (amount) => (language === 'el' ? `${amount.toLocaleString('el-GR')} €` : `€${amount.toLocaleString('en-GB')}`);
+const startingPrices = {};
+
+function showStartingPrices() {
+    document.querySelectorAll('[data-from]').forEach((element) => {
+        const price = startingPrices[element.dataset.from];
+        if (price) element.textContent = language === 'el' ? `από ${money(price)}` : `from ${money(price)}`;
+    });
+}
+
+function readStartingPrices(page) {
+    page.querySelectorAll('input[name="service"]').forEach((input) => {
+        startingPrices[input.value] = Number(input.dataset.price);
+    });
+    showStartingPrices();
+}
+
+const estimator = document.getElementById('estimator');
+
+if (estimator) {
+    readStartingPrices(document);
+} else if (document.querySelector('[data-from]')) {
+    fetch('services.html')
+        .then((response) => (response.ok ? response.text() : Promise.reject(new Error(response.status))))
+        .then((html) => readStartingPrices(new DOMParser().parseFromString(html, 'text/html')))
+        .catch((error) => console.warn('Prices not updated', error));
+}
+
+document.addEventListener('site:language', showStartingPrices);
+
+// Υπολογισμός ενδεικτικού κόστους
+if (estimator) {
+    const MARGIN = 1.25; // το πάνω όριο της εκτίμησης
+    const ESTIMATE_KEY = 'portfolio-estimate';
+    const groups = [...estimator.querySelectorAll('[data-service]')];
+    const words = {
+        el: { to: 'έως', about: 'Ενδιαφέρομαι για', extras: 'Επιλογές', cost: 'Ενδεικτικό κόστος' },
+        en: { to: 'to', about: 'I am interested in', extras: 'Options', cost: 'Indicative cost' },
+    };
+    const range = (low) => `${money(low)} ${words[language].to} ${money(Math.ceil((low * MARGIN) / 10) * 10)}`;
+
+    function readEstimate() {
+        const service = estimator.elements.service;
+        const chosen = [...service].find((input) => input.checked);
+        const lines = [{ label: chosen.closest('.choice').querySelector('strong').textContent, price: Number(chosen.dataset.price) }];
+        const group = groups.find((item) => item.dataset.service === chosen.value);
+        group.querySelectorAll('input').forEach((input) => {
+            const label = input.closest('.choice').querySelector('[data-en]').textContent;
+            const each = Number(input.dataset.price);
+            if (input.type === 'checkbox') {
+                if (input.checked) lines.push({ label, price: each });
+                return;
+            }
+            const count = Math.min(Number(input.max), Math.max(0, Math.floor(Number(input.value) || 0)));
+            if (count) lines.push({ label: `${label} (${count})`, price: each * count });
+        });
+        return { service: chosen.value, lines, total: lines.reduce((sum, line) => sum + line.price, 0) };
+    }
+
+    function showEstimate() {
+        const estimate = readEstimate();
+        groups.forEach((group) => { group.hidden = group.dataset.service !== estimate.service; });
+        document.getElementById('estimateTotal').textContent = range(estimate.total);
+        document.getElementById('estimateLines').replaceChildren(...estimate.lines.map((line) => {
+            const item = document.createElement('li');
+            [line.label, money(line.price)].forEach((text) => {
+                const part = document.createElement('span');
+                part.textContent = text;
+                item.append(part);
+            });
+            return item;
+        }));
+        estimator.querySelectorAll('[data-plus]').forEach((element) => { element.textContent = `+${money(Number(element.dataset.plus))}`; });
+        estimator.querySelectorAll('[data-each]').forEach((element) => {
+            element.textContent = `${money(Number(element.dataset.each))} / ${language === 'el' ? 'τεμ.' : 'each'}`;
+        });
+    }
+
+    estimator.addEventListener('input', showEstimate);
+    estimator.addEventListener('submit', (event) => event.preventDefault());
+    document.addEventListener('site:language', showEstimate);
+    document.getElementById('estimateSend').addEventListener('click', () => {
+        const { lines, total } = readEstimate();
+        const text = words[language];
+        const extras = lines.slice(1).map((line) => line.label).join(', ');
+        const message = [`${text.about}: ${lines[0].label}`, extras && `${text.extras}: ${extras}`, `${text.cost}: ${range(total)}`]
+            .filter(Boolean).join('\n');
+        try {
+            sessionStorage.setItem(ESTIMATE_KEY, `${message}\n\n`);
+        } catch {
+            // Χωρίς αποθήκευση η φόρμα ανοίγει απλώς κενή.
+        }
+    });
+    showEstimate();
+}
+
 // Παράθυρα με λεπτομέρειες: κλείνουν με το κουμπί, με Escape ή με κλικ έξω από αυτά
 document.querySelectorAll('[data-dialog]').forEach((button) => {
     const dialog = document.getElementById(button.dataset.dialog);
@@ -148,6 +246,15 @@ if (contactForm) {
 
     const status = document.getElementById('formStatus');
     const submitButton = contactForm.querySelector('button[type="submit"]');
+
+    // Η επιλογή από τη σελίδα υπηρεσιών μπαίνει έτοιμη στο μήνυμα
+    try {
+        const estimate = sessionStorage.getItem('portfolio-estimate');
+        if (estimate && !contactForm.elements.message.value) contactForm.elements.message.value = estimate;
+        sessionStorage.removeItem('portfolio-estimate');
+    } catch {
+        // Χωρίς πρόσβαση στην αποθήκευση ο επισκέπτης γράφει μόνος του το μήνυμα.
+    }
 
     const checks = {
         name: (field) => field.value.trim() !== '',
