@@ -115,7 +115,8 @@ const requestedArea = location.hash.slice(1);
 if (filterButtons.some((button) => button.dataset.filter === requestedArea)) showArea(requestedArea);
 
 // Τιμές: γράφονται μόνο στα data-price του services.html
-const money = (amount) => (language === 'el' ? `${amount.toLocaleString('el-GR')} €` : `€${amount.toLocaleString('en-GB')}`);
+const grouping = { useGrouping: 'always' };
+const money = (amount) => (language === 'el' ? `${amount.toLocaleString('el-GR', grouping)} €` : `€${amount.toLocaleString('en-GB', grouping)}`);
 const startingPrices = {};
 
 function showStartingPrices() {
